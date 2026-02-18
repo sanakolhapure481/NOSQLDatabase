@@ -1,0 +1,269 @@
+Please enter a MongoDB connection string (Default: mongodb://localhost/):
+
+Current Mongosh Log ID: 6993c2057e4a058ef84d7941
+Connecting to:          mongodb://127.0.0.1:27017/?directConnection=true&serverSelectionTimeoutMS=2000&appName=mongosh+2.3.9
+Using MongoDB:          8.0.4
+Using Mongosh:          2.3.9
+mongosh 2.7.0 is available for download: https://www.mongodb.com/try/download/shell
+
+For mongosh info see: https://www.mongodb.com/docs/mongodb-shell/
+
+------
+   The server generated these startup warnings when booting
+   2026-02-13T16:38:58.540+05:30: Access control is not enabled for the database. Read and write access to data and configuration is unrestricted
+------
+
+test> show collections
+
+test> use collegedb
+switched to db collegedb
+collegedb> show collections
+courseinfo
+studentinfo
+teacherInfo
+collegedb> db.teacherInfo
+collegedb.teacherInfo
+collegedb> db.teacherInfo.insertOne({name:"Guatami patil", age:45, subject:"Head coach", exp:10})
+{
+  acknowledged: true,
+  insertedId: ObjectId('6993c2e57e4a058ef84d7942')
+}
+collegedb> db.teacherInfo.insertMany({name:"Sachin", age:40, subject:"Assistent coach", exp:11},{name:)
+"Uncaught:
+SyntaxError: Unexpected token (1:91)
+
+> 1 | db.teacherInfo.insertMany({name:"Sachin", age:40, subject:"Assistent coach", exp:11},{name:)
+    |                                                                                            ^
+  2 |
+
+collegedb> db.teacherInfo.insertMany([{name:"Sachin", age:40, subject:"Batting coach", exp:11},{name:"Ravi", age:38, subject:"Assistent coach", exp:14}])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6993c3c27e4a058ef84d7943'),
+    '1': ObjectId('6993c3c27e4a058ef84d7944')
+  }
+}
+collegedb> db.studentInfo.find()
+
+collegedb> db.studentinfo.find()
+[
+  {
+    _id: ObjectId('6993bde9421ec64bdc4d7942'),
+    name: 'Rohit',
+    age: 20,
+    cgpa: 8.5
+  },
+  {
+    _id: ObjectId('6993bedd421ec64bdc4d7943'),
+    name: 'Sunil chhetri',
+    age: 20,
+    cgpa: 7.3
+  },
+  {
+    _id: ObjectId('6993bedd421ec64bdc4d7944'),
+    name: 'virat',
+    age: 20,
+    cgpa: 9.4
+  },
+  {
+    _id: ObjectId('6993bf09421ec64bdc4d7945'),
+    name: 'sana',
+    age: 20,
+    cgpa: 9.5
+  }
+]
+collegedb> db.studentinfo.find().sort({age:-1})
+[
+  {
+    _id: ObjectId('6993bde9421ec64bdc4d7942'),
+    name: 'Rohit',
+    age: 20,
+    cgpa: 8.5
+  },
+  {
+    _id: ObjectId('6993bedd421ec64bdc4d7943'),
+    name: 'Sunil chhetri',
+    age: 20,
+    cgpa: 7.3
+  },
+  {
+    _id: ObjectId('6993bedd421ec64bdc4d7944'),
+    name: 'virat',
+    age: 20,
+    cgpa: 9.4
+  },
+  {
+    _id: ObjectId('6993bf09421ec64bdc4d7945'),
+    name: 'sana',
+    age: 20,
+    cgpa: 9.5
+  }
+]
+collegedb> db.studentinfo.find().sort({age:-1}).limit(1)
+[
+  {
+    _id: ObjectId('6993bde9421ec64bdc4d7942'),
+    name: 'Rohit',
+    age: 20,
+    cgpa: 8.5
+  }
+]
+collegedb> db.studentinfo.find({age:20})
+[
+  {
+    _id: ObjectId('6993bde9421ec64bdc4d7942'),
+    name: 'Rohit',
+    age: 20,
+    cgpa: 8.5
+  },
+  {
+    _id: ObjectId('6993bedd421ec64bdc4d7943'),
+    name: 'Sunil chhetri',
+    age: 20,
+    cgpa: 7.3
+  },
+  {
+    _id: ObjectId('6993bedd421ec64bdc4d7944'),
+    name: 'virat',
+    age: 20,
+    cgpa: 9.4
+  },
+  {
+    _id: ObjectId('6993bf09421ec64bdc4d7945'),
+    name: 'sana',
+    age: 20,
+    cgpa: 9.5
+  }
+]
+collegedb> db.studentinfo.find({age:20},{name:true})
+[
+  { _id: ObjectId('6993bde9421ec64bdc4d7942'), name: 'Rohit' },
+  { _id: ObjectId('6993bedd421ec64bdc4d7943'), name: 'Sunil chhetri' },
+  { _id: ObjectId('6993bedd421ec64bdc4d7944'), name: 'virat' },
+  { _id: ObjectId('6993bf09421ec64bdc4d7945'), name: 'sana' }
+]
+collegedb> db.studentinfo.find({age:20},{name:true},{id:false})
+[
+  { _id: ObjectId('6993bde9421ec64bdc4d7942'), name: 'Rohit' },
+  { _id: ObjectId('6993bedd421ec64bdc4d7943'), name: 'Sunil chhetri' },
+  { _id: ObjectId('6993bedd421ec64bdc4d7944'), name: 'virat' },
+  { _id: ObjectId('6993bf09421ec64bdc4d7945'), name: 'sana' }
+]
+collegedb> db.studentinfo.find({age:20},{name:true,_id:false})
+[
+  { name: 'Rohit' },
+  { name: 'Sunil chhetri' },
+  { name: 'virat' },
+  { name: 'sana' }
+]
+collegedb> db.studentinfo.find({age:20},{name:true,age:true ,_id:false})
+[
+  { name: 'Rohit', age: 20 },
+  { name: 'Sunil chhetri', age: 20 },
+  { name: 'virat', age: 20 },
+  { name: 'sana', age: 20 }
+]
+collegedb> db.teacherinfo.find()
+
+collegedb> show collections
+courseinfo
+studentinfo
+teacherInfo
+collegedb> db.teacherInfo.find()
+[
+  {
+    _id: ObjectId('6993c2e57e4a058ef84d7942'),
+    name: 'Guatami patil',
+    age: 45,
+    subject: 'Head coach',
+    exp: 10
+  },
+  {
+    _id: ObjectId('6993c3c27e4a058ef84d7943'),
+    name: 'Sachin',
+    age: 40,
+    subject: 'Batting coach',
+    exp: 11
+  },
+  {
+    _id: ObjectId('6993c3c27e4a058ef84d7944'),
+    name: 'Ravi',
+    age: 38,
+    subject: 'Assistent coach',
+    exp: 14
+  }
+]
+collegedb> db
+collegedb
+collegedb> db.teacherInfo
+collegedb.teacherInfo
+collegedb> db.teacherInfo.updateOne({name:"Ravi"},{$set:{exp=16}})
+... db
+Uncaught:
+SyntaxError: Invalid shorthand property initializer. (1:49)
+
+> 1 | db.teacherInfo.updateOne({name:"Ravi"},{$set:{exp=16}})
+    |                                                  ^
+  2 | db
+  3 |
+
+collegedb> db.teacherInfo.updateOne({name:"Ravi"},{$set:{exp:16}})
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+collegedb> db.teacherInfo.find({name:"Ravi"})
+[
+  {
+    _id: ObjectId('6993c3c27e4a058ef84d7944'),
+    name: 'Ravi',
+    age: 38,
+    subject: 'Assistent coach',
+    exp: 16
+  }
+]
+collegedb> db.teacherInfo.updateOne({},{$set:{exp:22}})
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+collegedb> db.teacherInfo.find()
+[
+  {
+    _id: ObjectId('6993c2e57e4a058ef84d7942'),
+    name: 'Guatami patil',
+    age: 45,
+    subject: 'Head coach',
+    exp: 22
+  },
+  {
+    _id: ObjectId('6993c3c27e4a058ef84d7943'),
+    name: 'Sachin',
+    age: 40,
+    subject: 'Batting coach',
+    exp: 11
+  },
+  {
+    _id: ObjectId('6993c3c27e4a058ef84d7944'),
+    name: 'Ravi',
+    age: 38,
+    subject: 'Assistent coach',
+    exp: 16
+  }
+]
+collegedb> db.teacherInfo.updateOne({name:"Ravi"},{$unset:{exp:16}})
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+collegedb>
